@@ -49,12 +49,12 @@ func setup(context: ProbeContext, beacon_type: BeaconType) -> void:
 	var view := context.view
 	_view = view
 	var tile := Vector2(view.tile_set.tile_size)
-	# ... resto do setup exatamente como está ...
 
 	_body_size = tile * Vector2(FOOTPRINT)
 
 	var origin := world.size / 2 - FOOTPRINT / 2
-	if not structures.place(self, origin, FOOTPRINT):
+	# Sem colisão: os probes que ela mesma dispara saem de dentro do footprint.
+	if not structures.place(self, origin, FOOTPRINT, false):
 		push_error("Prober: não coube no mapa")
 		return
 	beacon = Beacon.new()

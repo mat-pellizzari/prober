@@ -24,7 +24,7 @@ var _removed := false
 ## nada foi registrado e quem chamou deve liberar o nó.
 func install(p_type: StructureType, cell: Vector2i, structures: StructureMap,
 		view: WorldView) -> bool:
-	if not structures.place(self, cell, p_type.footprint):
+	if not structures.place(self, cell, p_type.footprint, p_type.has_collision):
 		return false
 	_view = view
 	footprint = p_type.footprint

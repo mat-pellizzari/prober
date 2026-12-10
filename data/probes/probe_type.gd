@@ -20,6 +20,9 @@ extends Resource
 func on_hit(probe: Probe, cell: Vector2i) -> void:
 	probe.context.world.apply_damage(cell, power)
 
+## Este probe para ao bater numa estrutura com colisão? Por padrão voa por cima.
+func stops_at_structures() -> bool:
+	return false
 
 ## O probe chegou ao alcance máximo sem acertar nada.
 func on_expired(_probe: Probe) -> void:

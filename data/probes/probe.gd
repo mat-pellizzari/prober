@@ -2,8 +2,10 @@ class_name Probe
 extends Node2D
 ## Probe: voa em linha reta na direção do disparo. A cada passo consulta o
 ## WorldData; no primeiro bloco que encontra chama type.on_hit e é destruído.
-## Se chega ao alcance máximo sem acertar nada, chama type.on_expired e é
-## destruído. Poder, alcance, velocidade e comportamento vêm do ProbeType.
+## Se o tipo para em estruturas (type.stops_at_structures), uma estrutura com
+## colisão também conta como acerto. Se chega ao alcance máximo sem acertar
+## nada, chama type.on_expired e é destruído. Poder, alcance, velocidade e
+## comportamento vêm do ProbeType.
 ##
 ## O mundo dá a volta: o probe atravessa a borda e reaparece do outro lado.
 ##   - _real_pos: posição real, em coordenadas locais do WorldView, sempre
@@ -17,6 +19,11 @@ extends Node2D
 var type: ProbeType
 ## Sistemas do jogo, para o ProbeType agir sobre o mundo.
 var context: ProbeContext
+## Última célula livre (sem bloco e sem estrutura com colisão) por onde o
+## probe passou. No acerto, é a célula logo antes do que ele atingiu. Só vale
+## se `has_last_free_cell`: se o primeiro passo já acerta, não existe.
+var last_free_cell := Vector2i.ZERO
+var has_last_free_cell := false
 
 var _real_pos := Vector2.ZERO
 var _direction := Vector2.RIGHT
@@ -63,10 +70,15 @@ func _process(delta: float) -> void:
 	_update_visual()
 
 
-## Olha a célula atual. Retorna true se o probe terminou (acertou um bloco).
+## Olha a célula atual. Retorna true se o probe terminou (acertou um bloco ou,
+## se o tipo para em estruturas, uma estrutura com colisão).
 func _resolve_cell() -> bool:
 	var cell := current_cell()
-	if context.world.is_empty(cell):
+	var hit_block := not context.world.is_empty(cell)
+	var hit_structure := type.stops_at_structures() and context.structures.is_solid(cell)
+	if not hit_block and not hit_structure:
+		last_free_cell = cell
+		has_last_free_cell = true
 		return false
 	type.on_hit(self, cell)
 	queue_free()
