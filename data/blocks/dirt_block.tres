@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockType" format=3 uid="uid://dyl7nh7bgehg3"]
+
+[ext_resource type="Resource" uid="uid://b7r1awe8waj6m" path="res://data/items/dirt_chunk.tres" id="1_jin6e"]
+[ext_resource type="Script" uid="uid://dxudm2gqqxqk4" path="res://data/blocks/block_type.gd" id="1_mcfbi"]
+
+[resource]
+script = ExtResource("1_mcfbi")
+id = &"dirt_b"
+display_name = "dirt"
+drop_item = ExtResource("1_jin6e")
+metadata/_custom_type_script = "uid://dxudm2gqqxqk4"

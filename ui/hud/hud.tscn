@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://c63npayontdnc"]
+
+[ext_resource type="Script" uid="uid://b6ua47dhgmq3t" path="res://ui/hud/hud.gd" id="1_xmswo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kjrpf"]
+
+[node name="Hud" type="CanvasLayer" unique_id=203071880]
+process_mode = 3
+script = ExtResource("1_xmswo")
+
+[node name="Control" type="Control" parent="." unique_id=1118923582]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="VBoxContainer" parent="Control" unique_id=687239713]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="EnergyLabel" type="Label" parent="Control/TopLeft" unique_id=918248188]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DayLabel" type="Label" parent="Control/TopLeft" unique_id=2036134991]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BandwidthLabel" type="Label" parent="Control/TopLeft" unique_id=1139430648]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TopRight" type="VBoxContainer" parent="Control" unique_id=709928361]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="ResourcesList" type="VBoxContainer" parent="Control/TopRight" unique_id=2108376181]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PausedLabel" type="Label" parent="Control" unique_id=860050858]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+
+[node name="Bottom" type="VBoxContainer" parent="Control" unique_id=1918150033]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="AmmoLabel" type="Label" parent="Control/Bottom" unique_id=34904089]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SkipButton" type="Button" parent="Control/Bottom" unique_id=1951978341]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kjrpf")

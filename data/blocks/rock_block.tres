@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockType" format=3 uid="uid://bqhljm51yyjmp"]
+
+[ext_resource type="Resource" uid="uid://cumrgrtl8wrfd" path="res://data/items/rock_chunk.tres" id="1_40lof"]
+[ext_resource type="Script" uid="uid://dxudm2gqqxqk4" path="res://data/blocks/block_type.gd" id="1_nqfvi"]
+
+[resource]
+script = ExtResource("1_nqfvi")
+id = &"rock_b"
+display_name = "rock"
+atlas_coords = Vector2i(1, 0)
+resistance = 3
+drop_item = ExtResource("1_40lof")
+metadata/_custom_type_script = "uid://dxudm2gqqxqk4"

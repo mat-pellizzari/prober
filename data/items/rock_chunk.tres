@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemType" format=3 uid="uid://cumrgrtl8wrfd"]
+
+[ext_resource type="Script" uid="uid://ciwntem0j7834" path="res://data/items/item_type.gd" id="1_ebpim"]
+
+[resource]
+script = ExtResource("1_ebpim")
+id = &"rock_c"
+display_name = "rock"
+resource_id = &"rock_r"
+rarity = 2
+metadata/_custom_type_script = "uid://ciwntem0j7834"

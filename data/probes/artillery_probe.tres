@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ProbeType" format=3 uid="uid://cn0cc86j7mikr"]
+
+[ext_resource type="Script" uid="uid://c8phdoxb14mpl" path="res://data/probes/probe_type.gd" id="1_2h2yi"]
+
+[resource]
+script = ExtResource("1_2h2yi")
+display_name = "artilley"
+metadata/_custom_type_script = "uid://c8phdoxb14mpl"

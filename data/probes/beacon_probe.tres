@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StructureProbeType" format=3 uid="uid://cggq6lac52bwr"]
+
+[ext_resource type="Script" uid="uid://bajcmr0bid4k0" path="res://data/probes/structure_probe_type.gd" id="1_xunt5"]
+[ext_resource type="Resource" uid="uid://bvl1l26mq13b" path="res://data/structures/beacon.tres" id="2_uurlc"]
+
+[resource]
+script = ExtResource("1_xunt5")
+structure = ExtResource("2_uurlc")
+display_name = "beacon_probe"
+color = Color(0.12156863, 1, 1, 1)
+metadata/_custom_type_script = "uid://bajcmr0bid4k0"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BeaconType" format=3 uid="uid://bvl1l26mq13b"]
+
+[ext_resource type="Script" uid="uid://c20fydmlkki8a" path="res://structures/beacon/beacon_type.gd" id="1_b4wk4"]
+
+[resource]
+script = ExtResource("1_b4wk4")
+id = &"beacon"
+display_name = "beacon"
+energy_cost = 1
+metadata/_custom_type_script = "uid://c20fydmlkki8a"
