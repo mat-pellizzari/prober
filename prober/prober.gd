@@ -26,6 +26,9 @@ var beacon: Beacon
 
 var ammo := 200
 
+## Probe detonável (PingProbe) em voo: só um por vez.
+var _flying_detonable: Probe
+
 var _cooldown_left := 0.0
 
 var _context: ProbeContext
@@ -110,21 +113,36 @@ func _unhandled_input(event: InputEvent) -> void:
 		AmmoPool.select_index(0)
 	elif controlled and event.is_action_pressed("ammo_slot_2"):
 		AmmoPool.select_index(1)
+	elif controlled and event.is_action_pressed("ammo_slot_3"):
+		AmmoPool.select_index(2)
 	elif controlled and event.is_action_pressed("ammo_next"):
 		AmmoPool.select_next()
 
 
 func _try_fire() -> void:
-	if not controlled or _cooldown_left > 0.0:
+	if not controlled:
 		return
 	var type := AmmoPool.selected()
-	if type == null or not AmmoPool.consume(type):
+	if type == null:
+		return
+	# Munição detonável já em voo: o clique pinga em vez de lançar outro,
+	# sem gastar munição nem cooldown.
+	if type.detonates_on_click() and _has_flying_detonable():
+		_flying_detonable.detonate()
+		return
+	if _cooldown_left > 0.0 or not AmmoPool.consume(type):
 		return
 	var probe := Probe.new()
 	get_parent().add_child(probe)  # no pai, para não se mover com a torreta
 	probe.launch(type, _context, get_muzzle_position(), get_aim_direction())
+	if type.detonates_on_click():
+		_flying_detonable = probe
 	_cooldown_left = cooldown
 
+
+func _has_flying_detonable() -> bool:
+	return is_instance_valid(_flying_detonable) \
+			and not _flying_detonable.is_queued_for_deletion()
 
 # Visual provisório, até existir arte. Desenha uma vez por cópia visível.
 func _draw() -> void:

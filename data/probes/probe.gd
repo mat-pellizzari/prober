@@ -53,6 +53,12 @@ func launch(p_type: ProbeType, p_context: ProbeContext, from: Vector2,
 func current_cell() -> Vector2i:
 	return context.world.wrap_cell(context.view.local_to_map(_real_pos))
 
+## Encerra o probe agora, como se tivesse chegado ao alcance máximo.
+func detonate() -> void:
+	if is_queued_for_deletion():
+		return
+	type.on_expired(self)
+	queue_free()
 
 func _process(delta: float) -> void:
 	var remaining := type.speed * delta
@@ -64,8 +70,7 @@ func _process(delta: float) -> void:
 		if _resolve_cell():
 			return
 		if _travelled >= _max_distance:
-			type.on_expired(self)
-			queue_free()
+			detonate()
 			return
 	_update_visual()
 
@@ -74,7 +79,7 @@ func _process(delta: float) -> void:
 ## se o tipo para em estruturas, uma estrutura com colisão).
 func _resolve_cell() -> bool:
 	var cell := current_cell()
-	var hit_block := not context.world.is_empty(cell)
+	var hit_block := type.collides_with_blocks() and not context.world.is_empty(cell)
 	var hit_structure := type.stops_at_structures() and context.structures.is_solid(cell)
 	if not hit_block and not hit_structure:
 		last_free_cell = cell

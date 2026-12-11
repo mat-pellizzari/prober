@@ -24,6 +24,14 @@ func on_hit(probe: Probe, cell: Vector2i) -> void:
 func stops_at_structures() -> bool:
 	return false
 
+## Este probe colide com blocos? Por padrão sim.
+func collides_with_blocks() -> bool:
+	return true
+
+## Um segundo clique detona este probe em voo? Por padrão não.
+func detonates_on_click() -> bool:
+	return false
+
 ## O probe chegou ao alcance máximo sem acertar nada.
 func on_expired(_probe: Probe) -> void:
 	pass

@@ -9,6 +9,7 @@ extends Node2D
 ## Munição inicial. Só para teste, até existir o início de run.
 @export var starting_artillery := 200
 @export var starting_beacons := 200
+@export var starting_pings := 200
 
 var world: WorldData
 var structures: StructureMap
@@ -42,6 +43,10 @@ func _ready() -> void:
 	
 	structures = StructureMap.new(world)
 
+	var fog := FogLayer.new()
+	view.add_child(fog)  # filho do WorldView: usa o espaço local dele
+	fog.setup(view, world, camera)
+
 	var controller := StructureController.new()
 	add_child(controller)
 	controller.setup(view, structures)
@@ -59,16 +64,19 @@ func _ready() -> void:
 
 	var artillery_probe := load("res://data/probes/artillery_probe.tres") as ProbeType
 	var beacon_probe := load("res://data/probes/beacon_probe.tres") as ProbeType
+	var ping_probe := load("res://data/probes/ping_probe.tres") as ProbeType
 	var beacon_type := load("res://data/structures/beacon.tres") as BeaconType
 	AmmoPool.reset()
 	AmmoPool.add(artillery_probe, starting_artillery)
 	AmmoPool.add(beacon_probe, starting_beacons)
+	AmmoPool.add(ping_probe, starting_pings)
 	
 	prober = Prober.new()
 	prober.cooldown = 0.0  # só para teste; o valor real é 30.0
 	add_child(prober)
-	prober.setup(ProbeContext.new(world, structures, collection, view), beacon_type)
+	prober.setup(ProbeContext.new(world, structures, collection, view, fog), beacon_type)
 	collection.add_beacon(prober.beacon)
+	fog.set_vision(prober.beacon.center_cell, prober.vision_radius)
 
 	EventBus.item_spawned.connect(func(cell, t): print("item: ", t.display_name, " em ", cell))
 	GameClock.day_duration = 30.0
@@ -86,8 +94,3 @@ func _ready() -> void:
 	var marking := MarkingController.new()
 	add_child(marking)
 	marking.setup(view, world, items, collection)
-	
-	var fog := FogLayer.new()
-	view.add_child(fog)  # filho do WorldView: usa o espaço local dele
-	fog.setup(view, world, camera)
-	fog.set_vision(prober.beacon.center_cell, prober.vision_radius)
