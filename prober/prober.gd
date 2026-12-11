@@ -17,6 +17,8 @@ const ENERGY_COST := 2
 @export var cooldown: float = 30.0
 ## Alcance máximo do tiro, em células.
 @export var range_cells: int = 20
+## Raio de visão da Prober, em células (a intel vai aumentar isso depois).
+@export var vision_radius: int = 15
 ## Dano de cada probe.
 @export var probe_power: int = 1
 

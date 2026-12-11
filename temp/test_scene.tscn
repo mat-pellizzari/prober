@@ -15,6 +15,10 @@ sources/0 = SubResource("TileSetAtlasSource_g482p")
 
 [node name="TestScene" type="Node2D" unique_id=1630070010]
 script = ExtResource("1_1suqd")
+world_size = null
+rock_density = null
+starting_artillery = null
+starting_beacons = null
 
 [node name="WorldView" type="TileMapLayer" parent="." unique_id=1100635997]
 unique_name_in_owner = true

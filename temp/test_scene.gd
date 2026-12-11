@@ -86,3 +86,8 @@ func _ready() -> void:
 	var marking := MarkingController.new()
 	add_child(marking)
 	marking.setup(view, world, items, collection)
+	
+	var fog := FogLayer.new()
+	view.add_child(fog)  # filho do WorldView: usa o espaço local dele
+	fog.setup(view, world, camera)
+	fog.set_vision(prober.beacon.center_cell, prober.vision_radius)
