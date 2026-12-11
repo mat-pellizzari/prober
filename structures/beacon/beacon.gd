@@ -1,8 +1,10 @@
 class_name Beacon
 extends Structure
-## Beacon: estrutura de coleta. Tem uma bandwidth (quantos itens pode marcar
-## por tick) e um pocket circular de células. Só guarda as marcações; quem
-## coleta é o CollectionSystem. Os dados vêm do BeaconType.
+## Beacon: estrutura de coleta. Tem uma bandwidth e um pocket circular de
+## células. Só guarda as marcações; quem coleta e quem controla o limite de
+## marcações é o CollectionSystem: beacons com pockets sobrepostos (inclusive
+## encadeados) formam um grupo que divide a soma das bandwidths. Os dados vêm
+## do BeaconType.
 ##
 ## Dois modos:
 ##   - embutido (Prober): setup sem `structures`/`view`; o corpo (footprint,
@@ -37,8 +39,17 @@ func setup(world: WorldData, p_center_cell: Vector2i, p_type: BeaconType,
 	return true
 
 
-func free_bandwidth() -> int:
-	return bandwidth - _marked.size()
+## Quantos itens este beacon tem marcados agora.
+func marked_count() -> int:
+	return _marked.size()
+
+
+## Os pockets deste beacon e do outro se sobrepõem? (distância entre centros
+## considera o wrap do mundo)
+func overlaps(other: Beacon) -> bool:
+	var reach := radius + other.radius
+	return _world.wrapped_offset(center_cell, other.center_cell).length_squared() \
+			<= reach * reach
 
 
 ## A célula está dentro do pocket? (distância considera o wrap do mundo)
@@ -49,10 +60,10 @@ func in_range(cell: Vector2i) -> bool:
 	return d.length_squared() <= radius * radius
 
 
-## Marca o item para coleta. Falha se já está marcado, se a bandwidth está
-## cheia ou se o item está fora do pocket.
+## Marca o item para coleta. Falha se já está marcado ou se o item está fora
+## do pocket. O limite de bandwidth é do grupo, checado pelo CollectionSystem.
 func mark(item: GroundItem) -> bool:
-	if _marked.has(item.cell) or free_bandwidth() <= 0 or not in_range(item.cell):
+	if _marked.has(item.cell) or not in_range(item.cell):
 		return false
 	_marked[item.cell] = item
 	item.set_marked(true)
